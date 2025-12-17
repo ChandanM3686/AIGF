@@ -10,7 +10,7 @@ import google.generativeai as genai
 # ------------------ SETUP ------------------
 load_dotenv()
 
-API_KEY = "AIzaSyBBnH0K2zNgRd6J6p8SkRWC8r9R6Raea9g"
+API_KEY = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
 
 genai.configure(api_key=API_KEY)
 model = genai.GenerativeModel("gemini-2.5-flash") if API_KEY else None
